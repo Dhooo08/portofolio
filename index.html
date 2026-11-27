@@ -1,690 +1,1327 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ridho - IT Student & Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Portofolio Muhammad Ridho Rabbani - Siswa PPLG SMK Media Informatika dan Junior Web Developer. Menampilkan latar belakang pendidikan, kompetensi teknis, serta proyek pengembangan web."
+    />
+    <meta name="author" content="Muhammad Ridho Rabbani" />
+    <meta name="theme-color" content="#365fce" />
 
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+    <title id="pageTitle">
+      Muhammad Ridho Rabbani | Junior Web Developer &amp; Siswa PPLG
+    </title>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
-            },
-            dark: {
-              bg: '#0d1117',
-              card: '#161b22',
-              border: '#30363d',
-              muted: '#8b949e',
-              text: '#c9d1d9'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['Fira Code', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
-</head>
+    <!-- Google Fonts: Manrope & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-<body
-  class="bg-[#0d1117] text-[#c9d1d9] min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
 
-  <!-- FIXED NAVBAR WITH HIGHEST Z-INDEX AND BLUR BACKGROUND -->
-  <header
-    class="sticky top-0 z-[9999] bg-[#0d1117]/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+  <body>
+    <!-- NAVBAR -->
+    <header class="header">
+      <nav class="container navbar">
+        <a
+          href="#beranda"
+          class="logo"
+          aria-label="Beranda Muhammad Ridho Rabbani"
+        >
+          Ridho<span>.</span>
+        </a>
 
-      <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-3 group">
-        <div
-          class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
-          R
+        <!-- NAV CONTROLS: THEME & LANGUAGE -->
+        <div class="nav-controls">
+          <!-- Language Switcher -->
+          <button
+            type="button"
+            class="control-pill-btn"
+            id="langToggle"
+            aria-label="Ganti Bahasa (ID / EN)"
+            title="Ganti Bahasa / Switch Language"
+          >
+            <svg
+              class="control-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              ></path>
+            </svg>
+            <span class="control-label" id="langLabel">EN</span>
+          </button>
+
+          <!-- Theme Switcher (Dark / Light) -->
+          <button
+            type="button"
+            class="control-pill-btn theme-toggle-btn"
+            id="themeToggle"
+            aria-label="Ganti Mode Gelap / Terang"
+            title="Ganti Mode Gelap / Terang"
+          >
+            <svg
+              class="theme-icon sun-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg
+              class="theme-icon moon-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Buka navigasi menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+            type="button"
+          >
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
         </div>
-        <div class="flex flex-col">
-          <span class="font-extrabold text-lg text-white tracking-wider flex items-center gap-1.5">
-            Ridho <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-          </span>
-          <span class="text-[10px] text-dark-muted font-mono tracking-widest uppercase">IT Student</span>
-        </div>
-      </a>
 
-      <!-- Desktop Navigation Menu -->
-      <nav
-        class="hidden md:flex items-center gap-1 bg-[#161b22]/80 p-1.5 rounded-full border border-white/10 shadow-inner">
-        <a href="#home"
-          class="nav-link px-4 py-2 text-sm font-medium rounded-full text-white bg-brand-600 transition-all">Home</a>
-        <a href="#about"
-          class="nav-link px-4 py-2 text-sm font-medium rounded-full text-dark-muted hover:text-white transition-all">About</a>
-        <a href="#skills"
-          class="nav-link px-4 py-2 text-sm font-medium rounded-full text-dark-muted hover:text-white transition-all">Skills</a>
-        <a href="#journey"
-          class="nav-link px-4 py-2 text-sm font-medium rounded-full text-dark-muted hover:text-white transition-all">Journey</a>
-        <a href="#notes"
-          class="nav-link px-4 py-2 text-sm font-medium rounded-full text-dark-muted hover:text-white transition-all">Notes</a>
+        <!-- NAV MENU -->
+        <ul class="nav-menu" id="navMenu">
+          <li>
+            <a href="#beranda" class="nav-link active" data-i18n="nav_home"
+              >Beranda</a
+            >
+          </li>
+          <li>
+            <a href="#tentang" class="nav-link" data-i18n="nav_about"
+              >Tentang Saya</a
+            >
+          </li>
+          <li>
+            <a href="#keahlian" class="nav-link" data-i18n="nav_skills"
+              >Keahlian</a
+            >
+          </li>
+          <li>
+            <a href="#proyek" class="nav-link" data-i18n="nav_projects"
+              >Proyek</a
+            >
+          </li>
+          <li>
+            <a href="#sosmed" class="nav-link" data-i18n="nav_social"
+              >Media Sosial</a
+            >
+          </li>
+        </ul>
       </nav>
+    </header>
 
-      <!-- Right Action Items -->
-      <div class="flex items-center gap-3">
-        <!-- Quick Command Palette Button -->
-        <button id="cmdBtn"
-          class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-xs font-mono bg-[#161b22] hover:bg-white/10 text-dark-muted hover:text-white rounded-lg border border-white/10 transition-all">
-          <i data-lucide="command" class="w-3.5 h-3.5"></i>
-          <span>Cmd + K</span>
-        </button>
+    <main>
+      <!-- 1. HERO SECTION (FOTO 1: FOTO PROFIL LINGKARAN DI TENGAH) -->
+      <section class="hero" id="beranda">
+        <div class="container hero-container">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span data-i18n="hero_badge"
+              >Student &bull; Junior Web Developer</span
+            >
+          </div>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button id="mobileMenuBtn" class="md:hidden p-2 text-dark-muted hover:text-white focus:outline-none">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
-      </div>
+          <!-- Foto Profil 1: Berbentuk Lingkaran Presisi di Tengah -->
+          <div class="hero-avatar-wrapper">
+            <img
+              src="img/pribadi.png"
+              alt="Foto profil Muhammad Ridho Rabbani"
+              class="hero-avatar"
+              width="210"
+              height="210"
+            />
+          </div>
 
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-[#161b22] border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
-      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-white font-medium bg-brand-600">Home</a>
-      <a href="#about"
-        class="mobile-nav-link block px-4 py-2.5 rounded-lg text-dark-muted hover:text-white hover:bg-white/5">About</a>
-      <a href="#skills"
-        class="mobile-nav-link block px-4 py-2.5 rounded-lg text-dark-muted hover:text-white hover:bg-white/5">Skills</a>
-      <a href="#journey"
-        class="mobile-nav-link block px-4 py-2.5 rounded-lg text-dark-muted hover:text-white hover:bg-white/5">Journey</a>
-      <a href="#notes"
-        class="mobile-nav-link block px-4 py-2.5 rounded-lg text-dark-muted hover:text-white hover:bg-white/5">Notes</a>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-grow">
-
-    <!-- HERO SECTION (MATCHING REFERENCE DESIGN EXACTLY) -->
-    <section id="home" class="relative py-16 md:py-24 bg-grid-pattern overflow-hidden">
-      <!-- Ambient Purple Gradient Background Blur -->
-      <div
-        class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-600/15 rounded-full blur-[120px] pointer-events-none">
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-          <!-- Left Content -->
-          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-
-            <!-- Pill Tag -->
-            <div
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold tracking-wide uppercase">
-              <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
-              IT Student & Web Explorer
-            </div>
-
-            <!-- Title Heading -->
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-              Hi, I'm <span
-                class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-indigo-300 to-purple-400">Ridho
-              </span>
-              <br>
-              <span class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-200">I build & learn things for the
-                web.</span>
+          <div class="hero-text-content">
+            <h1 class="hero-title">
+              <span data-i18n="hero_greeting">Halo, Saya</span>
+              <span class="text-primary">Muhammad Ridho Rabbani</span>
             </h1>
 
-            <!-- Subtitle Description -->
-            <p class="text-base sm:text-lg text-dark-muted max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              Mahasiswa Teknologi Informasi yang berfokus mempelajari pengembangan web modern, UI/UX design, dan
-              bereksperimen dengan teknologi frontend terbaru.
+            <p class="hero-role" data-i18n="hero_role">
+              Siswa PPLG SMK Media Informatika &bull; Junior Web Developer
             </p>
 
-            <!-- Action CTA Buttons -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <a href="#skills"
-                class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all flex items-center gap-2 group">
-                <span>Explore My Skills</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            <div class="hero-actions">
+              <a href="#proyek" class="btn btn-primary">
+                <span data-i18n="hero_btn_projects">Eksplorasi Proyek</span>
+                <svg
+                  class="btn-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
               </a>
-
+              <a href="#tentang" class="btn btn-secondary">
+                <span data-i18n="hero_btn_about">Tentang Saya</span>
+              </a>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- Tech Stack Micro Badges -->
-            <div class="pt-8 border-t border-white/10">
-              <p class="text-xs font-mono text-dark-muted uppercase tracking-wider mb-4">Technologies I Work With</p>
-              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3" id="heroTechBadges">
-                <!-- Injected via JS -->
-              </div>
-            </div>
-
+      <!-- 2. TENTANG SAYA SECTION (DILENGKAPI FOTO 2: KARTU DOKUMENTASI & PROFIL) -->
+      <section class="section about-section" id="tentang">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag" data-i18n="about_tag">TENTANG SAYA</span>
+            <h2 class="section-title" data-i18n="about_title">
+              Latar Belakang &amp; Fokus Belajar
+            </h2>
+            <div class="divider-line"></div>
+            <p class="section-lead" data-i18n="about_lead">
+              Gambaran singkat mengenai perjalanan akademik, ketertarikan
+              teknologi, dan arah eksplorasi saya di bidang rekayasa perangkat
+              lunak.
+            </p>
           </div>
 
-          <!-- Right Content: Profile Image with Purple Glow + Floating IDE Code Snippet Card -->
-          <div class="lg:col-span-5 flex justify-center relative">
-
-            <!-- Glowing Purple Backlight Circle -->
-            <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96">
-
-              <div
-                class="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-600 to-purple-600 opacity-30 blur-3xl animate-pulse">
-              </div>
-
-              <!-- Profile Avatar Wrapper -->
-              <div
-                class="relative w-full h-full rounded-3xl bg-[#161b22] border-2 border-brand-500/40 p-3 shadow-2xl purple-glow overflow-hidden group">
-                <img src="img/Screenshot 2026-09-19 204639.png" alt="Ridho R Avatar"
-                  class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500 grayscale hover:grayscale-0"
-                  onerror="this.src='https://placehold.co/400x400/161b22/ffffff?text=Ridho+R'">
-              </div>
-
-              <!-- Floating Code Snippet Card (Identical to Image Reference) -->
-              <div
-                class="absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 bg-[#161b22]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl font-mono text-xs max-w-[280px] hidden sm:block z-20">
-                <div class="flex items-center gap-1.5 mb-3">
-                  <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
-                  <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
-                  <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
-                  <span class="text-[10px] text-dark-muted ml-2">developer.js</span>
+          <div class="about-grid">
+            <!-- Kolom Kiri: FOTO KE-2 & DATA PRIBADI -->
+            <div class="about-visual-column">
+              <!-- KARTU FOTO KE-2 (MEMPERBAIKI ERROR GAMBAR DENGAN DOKUMENTASI ASLI) -->
+              <div class="doc-photo-card">
+                <div class="doc-photo-media">
+                  <img
+                    src="img/bebas.png "
+                    alt="Dokumentasi aktivitas belajar dan pengembangan web"
+                    class="doc-photo-img"
+                    loading="lazy"
+                  />
+                  <div class="doc-photo-overlay">
+                    <span class="doc-photo-badge" data-i18n="about_photo_badge">
+                      <span class="badge-dot-blue"></span>
+                      <span>Belajar &amp; Pengembangan</span>
+                    </span>
+                  </div>
                 </div>
-                <div class="space-y-1 text-gray-300">
-                  <p><span class="text-purple-400">const</span> <span class="text-blue-400">developer</span> = {</p>
-                  <p class="pl-4"><span class="text-indigo-300">name</span>: <span
-                      class="text-emerald-400">'Ridho'</span>,</p>
-                  <p class="pl-4"><span class="text-indigo-300">role</span>: <span class="text-emerald-400">'IT
-                      Student'</span>,</p>
-                  <p class="pl-4"><span class="text-indigo-300">status</span>: <span class="text-amber-400">'Building &
-                      Learning'</span></p>
-                  <p>};</p>
+                <div class="doc-photo-footer">
+                  <p class="doc-photo-caption" data-i18n="about_photo_caption">
+                    Dokumentasi aktivitas belajar dan pengembangan web
+                  </p>
                 </div>
               </div>
 
+              <!-- Kartu Informasi Pendidikan Formal -->
+              <div class="info-card">
+                <div class="info-card-header">
+                  <div class="info-card-icon">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                      <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="info-card-title" data-i18n="about_edu_title">
+                      Pendidikan Formal
+                    </h4>
+                    <span class="info-card-status" data-i18n="about_edu_status"
+                      >Siswa Aktif</span
+                    >
+                  </div>
+                </div>
+
+                <div class="education-details">
+                  <div class="edu-item">
+                    <span class="edu-label" data-i18n="about_label_school"
+                      >Institusi</span
+                    >
+                    <span class="edu-val highlight">SMK Media Informatika</span>
+                  </div>
+                  <div class="edu-item">
+                    <span class="edu-label" data-i18n="about_label_major"
+                      >Program Keahlian</span
+                    >
+                    <span class="edu-val" data-i18n="about_val_major"
+                      >Pengembangan Perangkat Lunak dan Gim (PPLG)</span
+                    >
+                  </div>
+                  <div class="edu-item">
+                    <span class="edu-label" data-i18n="about_label_year"
+                      >Tahun Pendidikan</span
+                    >
+                    <span class="edu-val">2024 &ndash; 2027</span>
+                  </div>
+                  <div class="edu-item">
+                    <span class="edu-label" data-i18n="about_label_level"
+                      >Tingkat / Status</span
+                    >
+                    <span class="edu-val" data-i18n="about_val_level"
+                      >Pelajar / Junior Web Developer</span
+                    >
+                  </div>
+                </div>
+              </div>
             </div>
 
+            <!-- Kolom Kanan: Narasi Biografi & Fokus Pembelajaran -->
+            <div class="about-narrative-column">
+              <div class="about-narrative-card">
+                <div class="card-eyebrow">
+                  <svg
+                    class="card-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span data-i18n="about_intro_eyebrow"
+                    >Perkenalan Singkat</span
+                  >
+                </div>
+                <h3 class="narrative-heading" data-i18n="about_heading">
+                  Membangun fondasi rekayasa perangkat lunak sejak bangku
+                  sekolah kejuruan.
+                </h3>
+                <p class="narrative-text" data-i18n="about_text_p1">
+                  Nama saya Muhammad Ridho Rabbani, biasa dipanggil
+                  <strong>Ridho</strong>. Sebagai siswa SMK Media Informatika
+                  jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) angkatan
+                  2024–2027 yang berdomisili di Tangerang, Banten, saya aktif
+                  melatih pemahaman logika pemrograman dan pengembangan web
+                  secara mandiri maupun melalui kurikulum sekolah.
+                </p>
+                <p class="narrative-text" data-i18n="about_text_p2">
+                  Ketertarikan saya pada teknologi berawal dari rasa ingin tahu
+                  tentang bagaimana antarmuka digital dapat menghubungkan
+                  informasi secara langsung dan efisien kepada pengguna. Hal
+                  tersebut memotivasi saya untuk mendalami bagaimana kode HTML,
+                  CSS, JavaScript, serta teknologi backend seperti PHP dan
+                  Laravel berinteraksi dalam membentuk aplikasi yang utuh.
+                </p>
+
+                <!-- Data Diri Mini Grid -->
+                <div class="personal-meta-grid">
+                  <div class="meta-row">
+                    <span class="meta-label" data-i18n="about_label_name"
+                      >Nama Lengkap</span
+                    >
+                    <span class="meta-value">Muhammad Ridho Rabbani</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-label" data-i18n="about_label_nick"
+                      >Nama Panggilan</span
+                    >
+                    <span class="meta-value">Ridho</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-label" data-i18n="about_label_domicile"
+                      >Domisili</span
+                    >
+                    <span class="meta-value" data-i18n="about_val_domicile"
+                      >Tangerang, Banten</span
+                    >
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-label" data-i18n="about_label_interest"
+                      >Bidang Minat</span
+                    >
+                    <span class="meta-value" data-i18n="about_val_interest"
+                      >Web Development &amp; Software Engineering</span
+                    >
+                  </div>
+                </div>
+
+                <div class="focus-box">
+                  <h4 class="focus-title">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 14 14"></polyline>
+                    </svg>
+                    <span data-i18n="about_focus_title"
+                      >Fokus Pembelajaran Saat Ini:</span
+                    >
+                  </h4>
+                  <ul class="focus-list">
+                    <li data-i18n="about_focus_item1">
+                      Penerapan clean HTML semantik dan styling utility Tailwind
+                      CSS.
+                    </li>
+                    <li data-i18n="about_focus_item2">
+                      Pemahaman logika interaktif JavaScript DOM untuk
+                      pengalaman pengguna yang responsif.
+                    </li>
+                    <li data-i18n="about_focus_item3">
+                      Implementasi arsitektur Model-View-Controller (MVC)
+                      menggunakan Laravel.
+                    </li>
+                    <li data-i18n="about_focus_item4">
+                      Pengolahan basis data relasional MySQL melalui query dan
+                      operasi CRUD dasar.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ABOUT & CURRENTLY SECTION (Replacing Fake Stats with 4 Honest Current Cards) -->
-    <section id="about" class="py-20 bg-[#161b22]/40 border-y border-white/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Section Header -->
-        <div class="flex flex-col items-center text-center mb-16">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-mono uppercase mb-3">
-            <i data-lucide="user" class="w-3.5 h-3.5"></i>
-            <span>About Me</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Passionate IT Student & Creator</h2>
-          <div class="w-12 h-1 bg-brand-500 rounded-full mt-4"></div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-          <!-- Bio Narrative -->
-          <div class="lg:col-span-6 space-y-5 text-dark-muted leading-relaxed">
-            <h3 class="text-2xl font-bold text-white tracking-tight">
-              Belajar dan Terus Berkelana di Dunia Teknologi Informasi.
-            </h3>
-            <p>
-              Halo! Saya <strong class="text-white">Ridho</strong>, seorang mahasiswa yang sedang menempuh pendidikan di
-              bidang Teknologi Informasi. Saya memiliki ketertarikan mendalam terhadap pengembangan web frontend, desain
-              antarmuka pengguna (UI/UX), dan eksplorasi alat pemrosesan digital.
+      <!-- 3. KEAHLIAN (SKILLS & TOOLS) -->
+      <section class="section skills-section" id="keahlian">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag" data-i18n="skills_tag"
+              >TECHNICAL SKILLS &amp; TOOLS</span
+            >
+            <h2 class="section-title" data-i18n="skills_title">
+              Technical Skills &amp; Tools
+            </h2>
+            <div class="divider-line"></div>
+            <p class="section-lead" data-i18n="skills_lead">
+              Keterampilan teknis dan perangkat lunak yang saya pelajari serta
+              terapkan secara realistis dalam tugas praktikum sekolah dan proyek
+              eksplorasi pribadi.
             </p>
-            <p>
-              Fokus utama saya saat ini adalah membangun dasar pemrograman melalui latihan dan eksperimen sederhana,
-              mempelajari cara menulis kode yang rapi, serta memahami bagaimana website modern dirancang dan
-              dikembangkan.
+          </div>
+
+          <div class="skills-editorial-grid">
+            <!-- CARD 1: FRONTEND & MOBILE DEVELOPMENT -->
+            <div class="skill-group-card">
+              <div class="skill-card-top">
+                <h3 class="skill-group-heading" data-i18n="skills_group1_title">
+                  Frontend &amp; Mobile Development
+                </h3>
+                <div class="skill-accent-bar"></div>
+              </div>
+
+              <div class="skill-items-grid">
+                <!-- HTML5 -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon icon="logos:html-5"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">HTML5</h4>
+                    <span
+                      class="skill-item-scope"
+                      data-i18n="skill_html5_scope"
+                    >
+                      Experienced &bull; Semantik
+                    </span>
+                  </div>
+                </div>
+
+                <!-- CSS3 -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon icon="logos:css-3"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">CSS3</h4>
+                    <span class="skill-item-scope" data-i18n="skill_css3_scope">
+                      Experienced &bull; Grid &amp; Flex
+                    </span>
+                  </div>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon icon="logos:javascript"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">JavaScript</h4>
+                    <span class="skill-item-scope" data-i18n="skill_js_scope">
+                      Intermediate &bull; DOM Logic
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Tailwind CSS -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon icon="logos:tailwindcss-icon"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">Tailwind CSS</h4>
+                    <span
+                      class="skill-item-scope"
+                      data-i18n="skill_tailwind_scope"
+                    >
+                      Utility-First Framework
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Responsive Design -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean icon-blue" aria-hidden="true">
+                    <iconify-icon
+                      icon="lucide:monitor-smartphone"
+                    ></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">Responsive Design</h4>
+                    <span
+                      class="skill-item-scope"
+                      data-i18n="skill_responsive_scope"
+                    >
+                      Mobile-first &amp; Media Queries
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD 2: BACKEND, DATABASE & TOOLS -->
+            <div class="skill-group-card">
+              <div class="skill-card-top">
+                <h3 class="skill-group-heading" data-i18n="skills_group2_title">
+                  Backend, Database &amp; Tools
+                </h3>
+                <div class="skill-accent-bar"></div>
+              </div>
+
+              <div class="skill-items-grid">
+                <!-- PHP -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon icon="logos:php"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">PHP</h4>
+                    <span class="skill-item-scope" data-i18n="skill_php_scope">
+                      Intermediate &bull; Server Logic
+                    </span>
+                  </div>
+                </div>
+
+                <!-- MySQL -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon icon="logos:mysql-icon"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">MySQL</h4>
+                    <span class="skill-item-scope">Relational Database</span>
+                  </div>
+                </div>
+
+                <!-- Laravel -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon icon="logos:laravel"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">Laravel</h4>
+                    <span
+                      class="skill-item-scope"
+                      data-i18n="skill_laravel_scope"
+                    >
+                      MVC Framework &amp; Routing
+                    </span>
+                  </div>
+                </div>
+
+                <!-- GitHub & Git -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean icon-dark" aria-hidden="true">
+                    <iconify-icon icon="mdi:github"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">GitHub &amp; Git</h4>
+                    <span class="skill-item-scope">Version Control</span>
+                  </div>
+                </div>
+
+                <!-- RESTful API -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean icon-purple" aria-hidden="true">
+                    <iconify-icon icon="lucide:share-2"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">RESTful API</h4>
+                    <span class="skill-item-scope" data-i18n="skill_api_scope">
+                      Endpoints &amp; JSON
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Database Design -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean icon-emerald" aria-hidden="true">
+                    <iconify-icon icon="lucide:database"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">Database Design</h4>
+                    <span
+                      class="skill-item-scope"
+                      data-i18n="skill_dbdesign_scope"
+                    >
+                      Skema Tabel &amp; Relasi
+                    </span>
+                  </div>
+                </div>
+
+                <!-- CRUD Operations -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean icon-emerald" aria-hidden="true">
+                    <iconify-icon icon="lucide:refresh-cw"></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">CRUD Operations</h4>
+                    <span class="skill-item-scope"
+                      >Create, Read, Update, Delete</span
+                    >
+                  </div>
+                </div>
+
+                <!-- VS Code -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon
+                      icon="logos:visual-studio-code"
+                    ></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">VS Code</h4>
+                    <span class="skill-item-scope">Primary Code Editor</span>
+                  </div>
+                </div>
+
+                <!-- MS Word -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon
+                      icon="vscode-icons:file-type-word"
+                    ></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">MS Word</h4>
+                    <span class="skill-item-scope" data-i18n="skill_word_scope">
+                      Dokumentasi &amp; Laporan
+                    </span>
+                  </div>
+                </div>
+
+                <!-- MS Excel -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon
+                      icon="vscode-icons:file-type-excel"
+                    ></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">MS Excel</h4>
+                    <span
+                      class="skill-item-scope"
+                      data-i18n="skill_excel_scope"
+                    >
+                      Data &amp; Spesifikasi
+                    </span>
+                  </div>
+                </div>
+
+                <!-- MS PowerPoint -->
+                <div class="skill-item-clean">
+                  <div class="skill-icon-clean" aria-hidden="true">
+                    <iconify-icon
+                      icon="vscode-icons:file-type-powerpoint"
+                    ></iconify-icon>
+                  </div>
+                  <div class="skill-item-info">
+                    <h4 class="skill-item-name">MS PowerPoint</h4>
+                    <span class="skill-item-scope" data-i18n="skill_ppt_scope">
+                      Presentasi Proyek
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECTS SECTION -->
+      <section class="section projects-section" id="proyek">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag" data-i18n="projects_tag"
+              >PORTOFOLIO KARYA</span
+            >
+            <h2 class="section-title" data-i18n="projects_title">
+              Hasil Proyek &amp; Eksplorasi
+            </h2>
+            <div class="divider-line"></div>
+            <p class="section-lead" data-i18n="projects_lead">
+              Hasil pengerjaan proyek tugas praktikum sekolah SMK dan eksplorasi
+              mandiri dalam mengembangkan aplikasi web fungsional.
             </p>
-
-            <div class="pt-4 grid grid-cols-2 gap-4 font-mono text-xs">
-              <div class="p-3 rounded-lg bg-[#161b22] border border-white/5">
-                <span class="text-dark-muted block">Location:</span>
-                <span class="text-white font-semibold">Indonesia</span>
-              </div>
-              <div class="p-3 rounded-lg bg-[#161b22] border border-white/5">
-                <span class="text-dark-muted block">Status:</span>
-                <span class="text-emerald-400 font-semibold">Active Student</span>
-              </div>
-            </div>
           </div>
 
-          <!-- 4 "CURRENTLY" CARDS (HONEST REPLACEMENT FOR FAKE YEARS OF EXP/STATS) -->
-          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- CAROUSEL / SLIDER WRAPPER -->
+          <div class="carousel-component">
+            <div class="carousel-top-bar">
+              <div class="carousel-counter" id="carouselCounter">
+                <span class="counter-current" id="counterCurrent">01</span>
+                <span class="counter-separator">/</span>
+                <span class="counter-total" id="counterTotal">03</span>
+                <span class="counter-hint" data-i18n="projects_counter_hint"
+                  >&bull; Geser atau gunakan tombol navigasi</span
+                >
+              </div>
 
+              <div class="carousel-nav-buttons">
+                <button
+                  type="button"
+                  class="carousel-btn prev-btn"
+                  id="carouselPrev"
+                  aria-label="Lihat proyek sebelumnya"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="carousel-btn next-btn"
+                  id="carouselNext"
+                  aria-label="Lihat proyek selanjutnya"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slider Viewport & Track -->
             <div
-              class="p-5 rounded-2xl bg-[#161b22] border border-white/10 card-border-glow transition-all duration-300">
-              <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4">
-                <i data-lucide="book-open" class="w-5 h-5"></i>
+              class="carousel-viewport"
+              id="carouselViewport"
+              tabindex="0"
+              role="region"
+              aria-label="Slider daftar proyek"
+            >
+              <div class="carousel-track" id="carouselTrack">
+                <!-- PROJECT CARD 1: Alisa Stationery -->
+                <article class="project-card" data-project-id="alisa">
+                  <div class="project-media">
+                    <img
+                      src="img/ATK.png"
+                      alt="Tangkapan layar antarmuka proyek Alisa Stationery"
+                      class="project-image"
+                      loading="lazy"
+                    />
+                    <span class="project-category-badge" data-i18n="p1_category"
+                      >Web Application &bull; UMKM</span
+                    >
+                  </div>
+                  <div class="project-content">
+                    <h3 class="project-title">Alisa Stationery</h3>
+                    <p class="project-desc" data-i18n="p1_desc">
+                      Website katalog produk dan media promosi digital
+                      interaktif untuk usaha mikro perlengkapan alat tulis
+                      sekolah dan kantor.
+                    </p>
+                    <div class="project-tech-list">
+                      <span class="tech-tag">Laravel</span>
+                      <span class="tech-tag">PHP</span>
+                      <span class="tech-tag">MySQL</span>
+                      <span class="tech-tag">Tailwind CSS</span>
+                    </div>
+                    <div class="project-footer">
+                      <button
+                        type="button"
+                        class="btn-detail"
+                        data-project="alisa"
+                        aria-haspopup="dialog"
+                      >
+                        <span data-i18n="btn_view_detail">Detail Proyek</span>
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="12" y1="8" x2="12" y2="12"></line>
+                          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- PROJECT CARD 2: Manosa Cafe & Resto -->
+                <article class="project-card" data-project-id="manosa">
+                  <div class="project-media">
+                    <img
+                      src="img/caffe.png"
+                      alt="Tangkapan layar antarmuka proyek Manosa Cafe & Resto"
+                      class="project-image"
+                      loading="lazy"
+                    />
+                    <span class="project-category-badge" data-i18n="p2_category"
+                      >Web Application &bull; F&amp;B</span
+                    >
+                  </div>
+                  <div class="project-content">
+                    <h3 class="project-title">Manosa Cafe &amp; Resto</h3>
+                    <p class="project-desc" data-i18n="p2_desc">
+                      Website informasi menu, profil kafe, dan pemesanan digital
+                      untuk mempermudah pelanggan melihat sajian kuliner secara
+                      praktis.
+                    </p>
+                    <div class="project-tech-list">
+                      <span class="tech-tag">Laravel</span>
+                      <span class="tech-tag">PHP</span>
+                      <span class="tech-tag">MySQL</span>
+                      <span class="tech-tag">Tailwind CSS</span>
+                    </div>
+                    <div class="project-footer">
+                      <button
+                        type="button"
+                        class="btn-detail"
+                        data-project="manosa"
+                        aria-haspopup="dialog"
+                      >
+                        <span data-i18n="btn_view_detail">Detail Proyek</span>
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="12" y1="8" x2="12" y2="12"></line>
+                          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- PROJECT CARD 3: Perpustakaan Digital -->
+                <article class="project-card" data-project-id="perpustakaan">
+                  <div class="project-media">
+                    <img
+                      src="img/perpus.png"
+                      alt="Tangkapan layar antarmuka proyek Perpustakaan Digital"
+                      class="project-image"
+                      loading="lazy"
+                    />
+                    <span class="project-category-badge" data-i18n="p3_category"
+                      >Web Platform &bull; Edukasi</span
+                    >
+                  </div>
+                  <div class="project-content">
+                    <h3 class="project-title" data-i18n="p3_title">
+                      Perpustakaan Digital
+                    </h3>
+                    <p class="project-desc" data-i18n="p3_desc">
+                      Website katalog buku digital dengan antarmuka responsif
+                      untuk memudahkan siswa mencari dan memeriksa status
+                      ketersediaan koleksi pustaka.
+                    </p>
+                    <div class="project-tech-list">
+                      <span class="tech-tag">HTML</span>
+                      <span class="tech-tag">Tailwind CSS</span>
+                      <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <div class="project-footer">
+                      <button
+                        type="button"
+                        class="btn-detail"
+                        data-project="perpustakaan"
+                        aria-haspopup="dialog"
+                      >
+                        <span data-i18n="btn_view_detail">Detail Proyek</span>
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <line x1="12" y1="8" x2="12" y2="12"></line>
+                          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </article>
               </div>
-              <span class="text-xs font-mono text-brand-400 uppercase tracking-wider block mb-1">Currently
-                Learning</span>
-              <h4 class="text-lg font-bold text-white mb-2">Modern Web Development</h4>
-              <p class="text-xs text-dark-muted">Mendalami JavaScript, Tailwind CSS, dan struktur komponen React.
-              </p>
             </div>
 
+            <!-- Indikator Dots -->
             <div
-              class="p-5 rounded-2xl bg-[#161b22] border border-white/10 card-border-glow transition-all duration-300">
-              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-4">
-                <i data-lucide="code" class="w-5 h-5"></i>
-              </div>
-              <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider block mb-1">Currently
-                Practicing</span>
-              <h4 class="text-lg font-bold text-white mb-2">Web Development Basics</h4>
-              <p class="text-xs text-dark-muted">Berlatih membuat tampilan web sederhana dengan HTML, CSS, dan
-                JavaScript.</p>
-            </div>
-
-            <div
-              class="p-5 rounded-2xl bg-[#161b22] border border-white/10 card-border-glow transition-all duration-300">
-              <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4">
-                <i data-lucide="compass" class="w-5 h-5"></i>
-              </div>
-              <span class="text-xs font-mono text-purple-400 uppercase tracking-wider block mb-1">Currently
-                Exploring</span>
-              <h4 class="text-lg font-bold text-white mb-2">UI/UX & AI Tools</h4>
-              <p class="text-xs text-dark-muted">Mempelajari alur desain Figma & integrasi AI API untuk aplikasi
-                produktivitas.</p>
-            </div>
-
-            <div
-              class="p-5 rounded-2xl bg-[#161b22] border border-white/10 card-border-glow transition-all duration-300">
-              <div
-                class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
-                <i data-lucide="target" class="w-5 h-5"></i>
-              </div>
-              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider block mb-1">Current Goal</span>
-              <h4 class="text-lg font-bold text-white mb-2">Fullstack Competency</h4>
-              <p class="text-xs text-dark-muted">Memahami alur komunikasi database REST API dan autentikasi pengguna.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="py-20 bg-[#161b22]/40 border-y border-white/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="flex flex-col items-center text-center mb-16">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-mono uppercase mb-3">
-            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
-            <span>Tech Stack</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Skills & Competencies</h2>
-          <p class="text-dark-muted text-sm max-w-xl mt-3">Alat dan teknologi yang terus saya pelajari dan terapkan
-            dalam latihan dan pembelajaran web.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="skillsGrid">
-          <!-- Injected via JS -->
-        </div>
-
-      </div>
-    </section>
-
-    <!-- JOURNEY & EXPERIMENTS SECTION -->
-    <section id="journey" class="py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-
-          <!-- Timeline Left -->
-          <div class="lg:col-span-6 space-y-8">
-            <div>
-              <div
-                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-mono uppercase mb-3">
-                <i data-lucide="history" class="w-3.5 h-3.5"></i>
-                <span>Timeline</span>
-              </div>
-              <h2 class="text-3xl font-extrabold text-white tracking-tight mb-6">Learning Journey</h2>
-            </div>
-
-            <div class="relative border-l-2 border-white/10 pl-6 ml-3 space-y-8" id="journeyTimeline">
-              <!-- Injected via JS -->
+              class="carousel-dots"
+              id="carouselDots"
+              aria-label="Pilih nomor slide proyek"
+            >
+              <button
+                type="button"
+                class="dot active"
+                data-slide="0"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                class="dot"
+                data-slide="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                class="dot"
+                data-slide="2"
+                aria-label="Slide 3"
+              ></button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Code Experiments Right -->
-          <div class="lg:col-span-6 space-y-8">
-            <div>
-              <div
-                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-mono uppercase mb-3">
-                <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
-                <span>Practice</span>
+      <!-- 5. MEDIA SOSIAL SECTION (SESUAI GAMBAR 2: INSTAGRAM & GITHUB CIRCULAR BUTTONS) -->
+      <section class="section social-section" id="sosmed">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag" data-i18n="social_tag">GET IN TOUCH</span>
+            <h2 class="section-title" data-i18n="social_title">
+              Media Sosial &amp; Profil
+            </h2>
+            <div class="divider-line"></div>
+            <p class="section-lead" data-i18n="social_lead">
+              Ikuti keseharian belajar dan dokumentasi perjalanan saya sebagai
+              siswa PPLG melalui akun media sosial dan profil repositori kode
+              saya.
+            </p>
+          </div>
+
+          <div class="social-wrapper">
+            <!-- KOTAK MINIMALIS BULAT SESUAI REFERENSI GAMBAR 2 -->
+            <div class="social-touch-card">
+              <div class="social-circle-buttons-row">
+                <!-- Instagram Circular Button -->
+                <a
+                  href="https://www.instagram.com/rdhoo.b?knvt=d3IwbXJzMDI0ajl4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-circle-btn btn-ig"
+                  aria-label="Instagram Muhammad Ridho Rabbani (buka di tab baru)"
+                  title="Instagram"
+                >
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <radialGradient id="ig-grad" r="150%" cx="30%" cy="107%">
+                        <stop stop-color="#fdf497" offset="0%" />
+                        <stop stop-color="#fdf497" offset="5%" />
+                        <stop stop-color="#fd5949" offset="45%" />
+                        <stop stop-color="#d6249f" offset="60%" />
+                        <stop stop-color="#285AEB" offset="90%" />
+                      </radialGradient>
+                    </defs>
+                    <rect
+                      x="2"
+                      y="2"
+                      width="20"
+                      height="20"
+                      rx="5"
+                      ry="5"
+                      fill="url(#ig-grad)"
+                    />
+                    <path
+                      d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="1.8"
+                    />
+                    <circle cx="17.5" cy="6.5" r="1.2" fill="#ffffff" />
+                  </svg>
+                </a>
+
+                <!-- GitHub Circular Button (DITAMBAHKAN SESUAI PERMINTAAN USER & GAMBAR 2) -->
+                <a
+                  href="https://github.com/Dhooo08"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-circle-btn btn-gh"
+                  aria-label="GitHub Muhammad Ridho Rabbani (buka di tab baru)"
+                  title="GitHub"
+                >
+                  <svg
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#181717"
+                      d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                    />
+                  </svg>
+                </a>
               </div>
-              <h2 class="text-3xl font-extrabold text-white tracking-tight mb-6">Latihan & Eksplorasi</h2>
-            </div>
 
-            <div class="space-y-4" id="experimentsList">
-              <!-- Injected via JS -->
+              <div class="social-channels-grid">
+                <!-- Instagram Info Card -->
+                <a
+                  href="https://www.instagram.com/rdhoo.b?knvt=d3IwbXJzMDI0ajl4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-channel-item"
+                >
+                  <div class="channel-icon-mini ig-bg">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="2"
+                        y="2"
+                        width="20"
+                        height="20"
+                        rx="5"
+                        ry="5"
+                      ></rect>
+                      <path
+                        d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                      ></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                  </div>
+                  <div class="channel-text">
+                    <span class="channel-name">Instagram</span>
+                    <span class="channel-user">@rdhoo.b</span>
+                  </div>
+                  <svg
+                    class="channel-arrow"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+
+                <!-- GitHub Info Card -->
+                <a
+                  href="https://github.com/Dhooo08"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-channel-item"
+                >
+                  <div class="channel-icon-mini gh-bg">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="channel-text">
+                    <span class="channel-name">GitHub</span>
+                    <span class="channel-user">Dhooo08</span>
+                  </div>
+                  <svg
+                    class="channel-arrow"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
-
         </div>
-
-      </div>
-    </section>
-
-    <!-- NOTES SECTION -->
-    <section id="notes" class="py-20 bg-[#161b22]/40 border-y border-white/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="flex flex-col items-center text-center mb-16">
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-mono uppercase mb-3">
-            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-            <span>Learning Notes</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Student Learning Notes</h2>
-          <p class="text-dark-muted text-sm max-w-xl mt-3">Catatan singkat tentang materi yang saya pelajari, kendala
-            saat coding, dan hal-hal baru
-            yang saya temukan selama belajar web development.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="notesGrid">
-          <!-- Injected via JS -->
-        </div>
-
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer class="bg-[#0b0f19] border-t border-white/10 py-12 text-xs text-dark-muted">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
-          <div class="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white font-bold text-xs">D
-          </div>
-          <span class="text-white font-semibold">Ridho &copy; 2026</span>
-          <span>• IT Student Learning Portfolio</span>
+    <footer class="footer">
+      <div class="container footer-container">
+        <div class="footer-brand">
+          <a href="#beranda" class="logo">Ridho<span>.</span></a>
+          <p class="footer-tagline" data-i18n="footer_tagline">
+            Siswa PPLG SMK Media Informatika (2024&ndash;2027) &bull; Junior Web
+            Developer
+          </p>
         </div>
-        <p class="font-mono">Built with HTML, Tailwind CSS & Vanilla JS</p>
+
+        <div class="footer-meta">
+          <p class="footer-copy" data-i18n="footer_copy">
+            &copy; 2026 Muhammad Ridho Rabbani. Portofolio Siswa PPLG.
+          </p>
+          <a href="#beranda" class="footer-top-link">
+            <span data-i18n="footer_top">Kembali ke atas</span>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </a>
+        </div>
       </div>
     </footer>
 
-    <!-- COMMAND PALETTE MODAL (Ctrl + K) -->
-    <div id="cmdModal"
-      class="fixed inset-0 bg-black/80 backdrop-blur-md z-[10000] hidden flex items-start justify-center pt-20 px-4">
-      <div class="bg-[#161b22] border border-white/15 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
-        <div class="p-4 border-b border-white/10 flex items-center gap-3">
-          <i data-lucide="search" class="w-5 h-5 text-dark-muted"></i>
-          <input type="text" id="cmdInput" placeholder="Type a command or section name..."
-            class="w-full bg-transparent text-sm text-white focus:outline-none">
-          <button id="closeCmdBtn"
-            class="text-xs font-mono text-dark-muted hover:text-white px-2 py-1 rounded bg-white/5">ESC</button>
+    <!-- MODAL DETAIL PROYEK -->
+    <div
+      class="modal-backdrop"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalProjectTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-badge-row">
+            <span class="modal-category" id="modalProjectCategory"
+              >Kategori Proyek</span
+            >
+            <span class="modal-scope-tag" id="modalProjectScope"
+              >Proyek Siswa</span
+            >
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="modalCloseBtn"
+            aria-label="Tutup jendela detail proyek"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
-        <div class="p-2 max-h-80 overflow-y-auto space-y-1" id="cmdResults">
-          <a href="#home"
-            class="cmd-item flex items-center justify-between p-3 rounded-xl hover:bg-white/5 text-sm text-white">
-            <span class="flex items-center gap-2"><i data-lucide="home" class="w-4 h-4 text-brand-400"></i> Go to
-              Home</span>
-            <span class="text-xs font-mono text-dark-muted">#home</span>
-          </a>
-          <a href="#about"
-            class="cmd-item flex items-center justify-between p-3 rounded-xl hover:bg-white/5 text-sm text-white">
-            <span class="flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-brand-400"></i> Go to
-              About</span>
-            <span class="text-xs font-mono text-dark-muted">#about</span>
-          </a>
-          <a href="#skills"
-            class="cmd-item flex items-center justify-between p-3 rounded-xl hover:bg-white/5 text-sm text-white">
-            <span class="flex items-center gap-2"><i data-lucide="code" class="w-4 h-4 text-brand-400"></i> Go to
-              Skills</span>
-            <span class="text-xs font-mono text-dark-muted">#skills</span>
-          </a>
-          <a href="#journey"
-            class="cmd-item flex items-center justify-between p-3 rounded-xl hover:bg-white/5 text-sm text-white">
-            <span class="flex items-center gap-2"><i data-lucide="history" class="w-4 h-4 text-brand-400"></i> Go to
-              Journey</span>
-            <span class="text-xs font-mono text-dark-muted">#journey</span>
-          </a>
-          <a href="#notes"
-            class="cmd-item flex items-center justify-between p-3 rounded-xl hover:bg-white/5 text-sm text-white">
-            <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-brand-400"></i> Go to
-              Notes</span>
-            <span class="text-xs font-mono text-dark-muted">#notes</span>
-          </a>
+
+        <div class="modal-body">
+          <div class="modal-media-wrapper">
+            <img
+              src="img/ATK.png"
+              alt="Tangkapan layar proyek"
+              class="modal-project-img"
+              id="modalProjectImage"
+            />
+          </div>
+
+          <div class="modal-content-details">
+            <h3 class="modal-title" id="modalProjectTitle">Nama Proyek</h3>
+
+            <div class="modal-section-block">
+              <h4 class="modal-subheading" data-i18n="modal_desc_heading">
+                Deskripsi Proyek
+              </h4>
+              <p class="modal-text" id="modalProjectDesc">
+                Deskripsi rinci mengenai latar belakang dan tujuan proyek.
+              </p>
+            </div>
+
+            <div class="modal-section-block">
+              <h4 class="modal-subheading" data-i18n="modal_features_heading">
+                Fitur &amp; Implementasi Utama
+              </h4>
+              <ul class="modal-features-list" id="modalProjectFeatures">
+                <!-- Populated dynamically via JS -->
+              </ul>
+            </div>
+
+            <div class="modal-section-block">
+              <h4 class="modal-subheading" data-i18n="modal_tech_heading">
+                Teknologi yang Digunakan
+              </h4>
+              <div class="modal-tech-badges" id="modalProjectTech">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary modal-btn-dismiss"
+            id="modalDismissBtn"
+          >
+            <span data-i18n="modal_close_btn">Tutup Detail</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- LIGHTBOX MODAL -->
-    <div id="lightbox" class="fixed inset-0 bg-black/90 z-[10000] hidden flex items-center justify-center p-4">
-      <button id="closeLightbox" class="absolute top-6 right-6 p-3 text-white hover:text-brand-400">
-        <i data-lucide="x" class="w-8 h-8"></i>
-      </button>
-      <img id="lightboxImg" src="" alt="Enlarged preview"
-        class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl border border-white/10">
-    </div>
-
-    <!-- VANILLA JAVASCRIPT LOGIC -->
-    <script>
-      // PORTFOLIO DATA OBJECTS
-      const portfolioData = {
-        heroTechs: [
-          { name: 'HTML', icon: 'file-code', color: 'text-orange-400' },
-          { name: 'CSS', icon: 'palette', color: 'text-blue-400' },
-          { name: 'JavaScript', icon: 'terminal', color: 'text-yellow-400' },
-          { name: 'PHP', icon: 'server', color: 'text-indigo-400' },
-          { name: 'Git', icon: 'git-branch', color: 'text-red-400' },
-          { name: 'Figma', icon: 'layout', color: 'text-purple-400' }
-        ],
-        skills: [
-          {
-            title: 'Frontend Development',
-            icon: 'layout',
-            status: 'Learning & Practicing',
-            items: ['HTML & Semantic Markup', 'CSS Flexbox & Grid', 'Tailwind CSS Framework', 'Vanilla JavaScript']
-          },
-          {
-            title: 'UI/UX Design',
-            icon: 'pen-tool',
-            status: 'Exploring Concepts',
-            items: ['Figma Wireframing', 'Color Theory & Typography', 'Responsive Layout Rules', 'Design Systems']
-          },
-          {
-            title: 'Tools & Workflow',
-            icon: 'cpu',
-            status: 'Practicing Daily',
-            items: ['Git & GitHub Version Control', 'VS Code IDE Setup', 'Chrome DevTools Debugging', 'Command Line Basics']
-          }
-        ],
-        journey: [
-          {
-            year: '2026 - Present',
-            title: 'Melanjutkan Studi IT & Web Development',
-            description: 'Fokus mendalami arsitektur web modern, komponen JavaScript, dan pembuatan portofolio digital interaktif.'
-          },
-          {
-            year: '2025',
-            title: 'Memulai Eksperimen Kode Pertama',
-            description: 'Mempelajari dasar-dasar sintaks HTML, CSS layouting, dan membuat beberapa landing page statis sederhana.'
-          }
-        ],
-        experiments: [
-          { title: 'CSS Glassmorphism Card Generator', type: 'CSS Experiment', desc: 'Pembuat efek kaca transparan dinamis menggunakan CSS backdrop-filter.' },
-          { title: 'Interactive Quiz App Vanilla JS', type: 'JS Demo', desc: 'Aplikasi kuis sederhana berbasis objek JS tanpa library eksternal.' }
-        ],
-        notes: [
-          {
-            date: 'Sep 2026',
-            title: 'Belajar Dasar HTML, CSS, dan JavaScript',
-            snippet: 'Catatan tentang dasar struktur halaman, styling, dan interaksi sederhana yang sedang saya pelajari.'
-          },
-          {
-            date: 'Sep 2026',
-            title: 'Catatan Error Saat Belajar Coding',
-            snippet: 'Mencatat error yang saya temui saat latihan, penyebabnya, dan langkah sederhana yang saya gunakan untuk mencari solusinya.'
-          },
-          {
-            date: 'Sep 2026',
-            title: 'Mengenal Responsive Web Design',
-            snippet: 'Memahami cara membuat tampilan website yang tetap nyaman digunakan di berbagai ukuran layar.'
-          },
-          {
-            date: 'Sep 2026',
-            title: 'Perkembangan Belajar Web Development',
-            snippet: 'Rangkuman kecil tentang materi, tools, dan konsep web yang sedang saya pelajari dari waktu ke waktu.'
-          }
-        ]
-      };// RENDER FUNCTIONS
-      document.addEventListener('DOMContentLoaded', () => {
-
-        // Render Tech Badges in Hero
-        const techContainer = document.getElementById('heroTechBadges');
-        techContainer.innerHTML = portfolioData.heroTechs.map(t => `
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#161b22] border border-white/10 text-xs font-mono text-gray-300">
-          <i data-lucide="${t.icon}" class="w-3.5 h-3.5 ${t.color}"></i>
-          <span>${t.name}</span>
-        </div>
-      `).join('');
-        // Render Skills
-        const skillsContainer = document.getElementById('skillsGrid');
-        skillsContainer.innerHTML = portfolioData.skills.map(s => `
-        <div class="p-6 rounded-2xl bg-[#161b22] border border-white/10 card-border-glow transition-all">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center">
-              <i data-lucide="${s.icon}" class="w-5 h-5"></i>
-            </div>
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-brand-400">${s.status}</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-3">${s.title}</h3>
-          <ul class="space-y-2 text-xs text-dark-muted font-mono">
-            ${s.items.map(item => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>${item}</li>`).join('')}
-          </ul>
-        </div>
-      `).join('');
-
-        // Render Journey
-        const journeyContainer = document.getElementById('journeyTimeline');
-        journeyContainer.innerHTML = portfolioData.journey.map(j => `
-        <div class="relative group">
-          <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-[#0d1117] border-2 border-brand-500 group-hover:bg-brand-500 transition-colors"></span>
-          <span class="text-xs font-mono text-brand-400">${j.year}</span>
-          <h3 class="text-base font-bold text-white mt-1">${j.title}</h3>
-          <p class="text-xs text-dark-muted mt-2 leading-relaxed">${j.description}</p>
-        </div>
-      `).join('');
-
-        // Render Experiments
-        const expContainer = document.getElementById('experimentsList');
-        expContainer.innerHTML = portfolioData.experiments.map(e => `
-        <div class="p-4 rounded-xl bg-[#161b22] border border-white/10 hover:border-brand-500/50 transition-all">
-          <div class="flex items-center justify-between mb-1">
-            <h4 class="text-sm font-bold text-white">${e.title}</h4>
-            <span class="text-[10px] font-mono text-brand-400">${e.type}</span>
-          </div>
-          <p class="text-xs text-dark-muted">${e.desc}</p>
-        </div>
-      `).join('');
-
-        // Render Notes
-        const notesContainer = document.getElementById('notesGrid');
-        notesContainer.innerHTML = portfolioData.notes.map(n => `
-        <div class="p-6 rounded-2xl bg-[#161b22] border border-white/10 card-border-glow transition-all">
-          <span class="text-xs font-mono text-brand-400 block mb-2">${n.date}</span>
-          <h3 class="text-base font-bold text-white mb-2 hover:text-brand-400 transition-colors cursor-pointer">${n.title}</h3>
-          <p class="text-xs text-dark-muted leading-relaxed">${n.snippet}</p>
-        </div>
-      `).join('');
-
-        // Re-initialize Lucide Icons
-        lucide.createIcons();
-      });
-
-
-      // MOBILE MENU TOGGLE
-      const mobileBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-      });
-
-      // COMMAND PALETTE MODAL LOGIC (Ctrl + K)
-      const cmdModal = document.getElementById('cmdModal');
-      document.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-          e.preventDefault();
-          cmdModal.classList.toggle('hidden');
-          if (!cmdModal.classList.contains('hidden')) {
-            document.getElementById('cmdInput').focus();
-          }
-        }
-        if (e.key === 'Escape' && !cmdModal.classList.contains('hidden')) {
-          cmdModal.classList.add('hidden');
-        }
-      });
-
-      document.getElementById('cmdBtn').addEventListener('click', () => {
-        cmdModal.classList.remove('hidden');
-        document.getElementById('cmdInput').focus();
-      });
-
-      document.getElementById('closeCmdBtn').addEventListener('click', () => cmdModal.classList.add('hidden'));
-
-      document.querySelectorAll('.cmd-item').forEach(item => {
-        item.addEventListener('click', () => cmdModal.classList.add('hidden'));
-      });
-
-      // LIGHTBOX CLOSE
-      document.getElementById('closeLightbox').addEventListener('click', () => {
-        document.getElementById('lightbox').classList.add('hidden');
-      });
-
-
-      // ACTIVE NAVBAR HIGHLIGHT ON SCROLL
-      window.addEventListener('scroll', () => {
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        let current = '';
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop - 120;
-          if (pageYOffset >= sectionTop) {
-            current = section.getAttribute('id');
-          }
-        });
-
-        navLinks.forEach(link => {
-          link.classList.remove('bg-brand-600', 'text-white');
-          link.classList.add('text-dark-muted');
-          if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('bg-brand-600', 'text-white');
-            link.classList.remove('text-dark-muted');
-          }
-        });
-      });
-    </script>
-</body>
-
+    <!-- JAVASCRIPT -->
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
 </html>
