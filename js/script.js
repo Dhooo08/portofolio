@@ -33,8 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
             about_tag: "TENTANG SAYA",
             about_title: "Latar Belakang & Fokus Belajar",
             about_lead: "Gambaran singkat mengenai perjalanan akademik, ketertarikan teknologi, dan arah eksplorasi saya di bidang rekayasa perangkat lunak.",
-            about_photo_badge: "Belajar &amp; Pengembangan",
-            about_photo_caption: "Dokumentasi aktivitas belajar dan pengembangan web",
             about_intro_eyebrow: "Perkenalan Singkat",
             about_heading: "Membangun fondasi rekayasa perangkat lunak sejak bangku sekolah kejuruan.",
             about_text_p1: "Nama saya Muhammad Ridho Rabbani, biasa dipanggil <strong>Ridho</strong>. Sebagai siswa SMK Media Informatika jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) angkatan 2024–2027 yang berdomisili di Tangerang, Banten, saya aktif melatih pemahaman logika pemrograman dan pengembangan web secara mandiri maupun melalui kurikulum sekolah.",
